@@ -1,0 +1,46 @@
+﻿@* Model cũng là một Student duy nhất *@
+@model StudentManagement.Models2.Student 
+@{
+    ViewData["Title"] = "Xóa Học sinh";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h3>Bạn có chắc chắn muốn xóa học sinh này không?</h3>
+<div>
+    <h4>Học sinh</h4>
+    <hr />
+    @* Hiển thị thông tin học sinh để người dùng xác nhận *@
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Họ và Tên
+        </dt>
+        <dd class = "col-sm-10">
+            [cite_start]@Html.DisplayFor(model => model.FullName) [cite: 395, 414]
+        </dd>
+        <dt class = "col-sm-2">
+            Email
+        </dt>
+        <dd class = "col-sm-10">
+            [cite_start]@Html.DisplayFor(model => model.Email) [cite: 415]
+        </dd>
+        <dt class = "col-sm-2">
+            Ngày sinh
+        </dt>
+        <dd class = "col-sm-10">
+            [cite_start]@Model.DateOfBirth.ToShortDateString() [cite: 416]
+        </dd>
+    </dl>
+
+    @* Form này sẽ gửi (POST) đến Action "Delete" (đã được đổi tên từ "DeleteConfirmed").
+        Nó sẽ tự động POST đến URL hiện tại (ví dụ: /Student/Delete/5), 
+        [cite_start]và hệ thống Routing (Bước 6) [cite: 308-310] sẽ gán số 5 vào tham số "id" 
+        của hàm DeleteConfirmed(int id) (Bước 8) [cite: 379-380].
+    *@
+    <form asp-action="Delete" method="post"> [cite: 432]
+        @* Nút Submit để xác nhận xóa *@
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        @* Link quay về Action "Index" *@
+        [cite_start]<a asp-action="Index">Back to List</a> [cite: 448]
+    </form>
+</div>

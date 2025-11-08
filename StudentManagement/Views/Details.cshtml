@@ -1,0 +1,41 @@
+﻿@* Sử dụng Model là một Student duy nhất (giống file Create/Edit) *@
+@model StudentManagement.Models2.Student 
+@{
+    ViewData["Title"] = "Chi tiết Học sinh";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div>
+    <h4>Học sinh</h4>
+    <hr />
+    @* Sử dụng <dl> (Definition List) để hiển thị dữ liệu chi tiết *@
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Họ và Tên
+        </dt>
+        <dd class = "col-sm-10">
+            @* Hiển thị FullName (giống trong Index.cshtml) *@
+            [cite_start]@Html.DisplayFor(model => model.FullName) [cite: 395, 414]
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class = "col-sm-10">
+            [cite_start]@Html.DisplayFor(model => model.Email) [cite: 415]
+        </dd>
+        <dt class = "col-sm-2">
+            Ngày sinh
+        </dt>
+        <dd class = "col-sm-10">
+            @* Dùng ToShortDateString() để định dạng ngày tháng (giống Index.cshtml) *@
+            @Model.DateOfBirth.ToShortDateString() [cite: 416]
+        </dd>
+    </dl>
+</div>
+<div>
+    @* Link đến Action "Edit" (Bước 8), truyền Id của Model hiện tại *@
+    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    @* Link quay về Action "Index" (giống file Create.cshtml) *@
+    [cite_start]<a asp-action="Index">Back to List</a> [cite: 448]
+</div>
